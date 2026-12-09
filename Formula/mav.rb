@@ -2,16 +2,16 @@
 class Mav < Formula
   desc "Mobile Agent Verifier for iOS apps"
   homepage "https://github.com/bitomule/mav"
-  version "0.36.0"
+  version "0.36.1"
   depends_on "cameroncooke/axe/axe"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/bitomule/mav/releases/download/v#{version}/mav-darwin-arm64"
-      sha256 "f1859443bb13de2d60bfa631e05f6a56c238c744d19cf202be3579de0aa883ea"
+      sha256 "fffe2b4562d8542016a3e8eef80cd93c5e487c261391927c273114874e40dd1e"
     else
       url "https://github.com/bitomule/mav/releases/download/v#{version}/mav-darwin-amd64"
-      sha256 "2cb9db0ac419e4cedfc2d1239c82a5751d26db155777facd835f6f63e33fd5d5"
+      sha256 "172fffd6e47018aeea8e0e7eddf1911945bbea431b05a380430c3e7fd20218e8"
     end
   end
 
