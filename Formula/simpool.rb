@@ -1,15 +1,15 @@
 class Simpool < Formula
   desc "iOS simulator pool broker with flock-guarded slots"
   homepage "https://github.com/bitomule/simpool"
-  version "0.35.0"
+  version "0.36.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-arm64"
-      sha256 "c55fbeda49955cf9c1911be4477848c66156496a9e4abc74edd2da30af5f0d8a"
+      sha256 "4b6d99688e9210b466f51862642779eea2cdfe63446021d10bd6aabc32c76f33"
     else
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-amd64"
-      sha256 "f7271ac3a7f334e120da626d4ee3f22f397bac6a7c9d9bf0f859e5c75bad94b8"
+      sha256 "ccc93eaebb6cde812dd4a8dc414090d6924a1ac6429a94aa25ebdeba0f9b07d1"
     end
   end
 
@@ -31,6 +31,15 @@ class Simpool < Formula
   # schedule precisely because it destroys nothing a slot cannot
   # regenerate, which is what separates it from --purge.
   #
+  # --purge 5760 deletes a slot (simulator and directory) once it
+  # has been cold for four days, so slots a repo stopped using
+  # stop piling up: 14 sat 3 to 40 days on one machine, 12 GB.
+  # Four days, not two, because a long weekend is ~87 hours and
+  # a slot purged over a weekend returns on Monday as a different
+  # simulator. Only a free, unleased, unquarantined, shut down
+  # slot whose device is named exactly what it must own: never a
+  # simulator that is not SIMPOOL_-named.
+  #
   # Every minute, --cold 5m shuts down a free simulator five
   # minutes after its last use: each one booted holds ~1 GB of
   # memory, and a cold boot costs ~12s on the next lease. The rest
@@ -44,7 +53,7 @@ class Simpool < Formula
   # decision, made explicitly with "brew services start simpool",
   # never a side effect of installing a binary.
   service do
-    run [opt_bin/"simpool", "reap", "--purge-orphan-runtimes", "--cold", "5m", "--full-every", "30m", "--scrub", "120"]
+    run [opt_bin/"simpool", "reap", "--purge-orphan-runtimes", "--cold", "5m", "--full-every", "30m", "--scrub", "120", "--purge", "5760"]
     run_type :interval
     interval 60
     log_path "/tmp/simpool-reap.log"
