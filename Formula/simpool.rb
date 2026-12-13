@@ -1,15 +1,15 @@
 class Simpool < Formula
   desc "iOS simulator pool broker with flock-guarded slots"
   homepage "https://github.com/bitomule/simpool"
-  version "0.36.0"
+  version "0.37.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-arm64"
-      sha256 "4b6d99688e9210b466f51862642779eea2cdfe63446021d10bd6aabc32c76f33"
+      sha256 "0e7c0574560f28b8682a5916e33289e1c9913a33dc50fcbb938338fd378c4c3f"
     else
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-amd64"
-      sha256 "ccc93eaebb6cde812dd4a8dc414090d6924a1ac6429a94aa25ebdeba0f9b07d1"
+      sha256 "1347e25621ca8cf7a497cf2b893e1e5a6176aa62a40843d3cdab48847e27edf0"
     end
   end
 
@@ -40,6 +40,15 @@ class Simpool < Formula
   # slot whose device is named exactly what it must own: never a
   # simulator that is not SIMPOOL_-named.
   #
+  # --purge-bazel-test-sims 6h deletes the BAZEL_TEST_* simulators
+  # the Bazel Apple test runner leaves behind when a run is cut
+  # short: it creates and deletes its simulator within one test
+  # action and Bazel's longest test timeout is an hour, so a
+  # shut-down one six hours old is a leftover (nine, ~20 GB, one to
+  # ten days old, on one machine). Only a shut-down device whose
+  # name starts with BAZEL_TEST_: never a booted one, never a
+  # runtime.
+  #
   # Every minute, --cold 5m shuts down a free simulator five
   # minutes after its last use: each one booted holds ~1 GB of
   # memory, and a cold boot costs ~12s on the next lease. The rest
@@ -53,7 +62,7 @@ class Simpool < Formula
   # decision, made explicitly with "brew services start simpool",
   # never a side effect of installing a binary.
   service do
-    run [opt_bin/"simpool", "reap", "--purge-orphan-runtimes", "--cold", "5m", "--full-every", "30m", "--scrub", "120", "--purge", "5760"]
+    run [opt_bin/"simpool", "reap", "--purge-orphan-runtimes", "--cold", "5m", "--full-every", "30m", "--scrub", "120", "--purge", "5760", "--purge-bazel-test-sims", "6h"]
     run_type :interval
     interval 60
     log_path "/tmp/simpool-reap.log"
