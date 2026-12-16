@@ -1,15 +1,15 @@
 class Simpool < Formula
   desc "iOS simulator pool broker with flock-guarded slots"
   homepage "https://github.com/bitomule/simpool"
-  version "0.37.0"
+  version "0.37.1"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-arm64"
-      sha256 "0e7c0574560f28b8682a5916e33289e1c9913a33dc50fcbb938338fd378c4c3f"
+      sha256 "e8732a5fd024faac57a54bb89c2892f55b272618fef0b5f8d6d37656616f5b34"
     else
       url "https://github.com/bitomule/simpool/releases/download/v#{version}/simpool-darwin-amd64"
-      sha256 "1347e25621ca8cf7a497cf2b893e1e5a6176aa62a40843d3cdab48847e27edf0"
+      sha256 "89c29b1f34d4ae579492c8be3e0bbc8a6e0f096b20e59271441adba0154b31ed"
     end
   end
 
