@@ -3,8 +3,8 @@ class Koubou < Formula
 
   desc "Koubou - The artisan workshop for App Store screenshots"
   homepage "https://github.com/bitomule/koubou"
-  url "https://files.pythonhosted.org/packages/source/k/koubou/koubou-0.21.0.tar.gz"
-  sha256 "0b976ae85834229fbc115cccb89441845265cb65e8abbb9b478151190cb00bc2"
+  url "https://files.pythonhosted.org/packages/source/k/koubou/koubou-0.22.0.tar.gz"
+  sha256 "f17a5fb75dc16ea887c887d2f815878dba6ecc7233fa1e127095267718c526f7"
   license "MIT"
   head "https://github.com/bitomule/koubou.git", branch: "main"
 
