@@ -1,7 +1,7 @@
 class Alondra < Formula
   desc "Task and notification bridge for Claude, Codex and Antigravity"
   homepage "https://github.com/bitomule/alondra"
-  version "0.3.129"
+  version "0.3.130"
   license "Elastic-2.0"
 
   depends_on macos: :tahoe
@@ -12,7 +12,7 @@ class Alondra < Formula
             "libexec/alondra/antigravity/alondra-antigravity-host"
 
   url "https://github.com/bitomule/homebrew-tap/releases/download/alondra-v#{version}/alondra-#{version}-aarch64-apple-darwin.tar.gz"
-  sha256 "2196a98199d5ba744f9fe05ce0768549b877f123bab695d80760b37ff2db4fc5"
+  sha256 "3dad36250c7131e8a4a505f2fdefebf6e706d70623f01864eb39348643d8c962"
 
   def install
     bin.install "alondra", "alondrad", "alondrad-launcher", "alondra-spec"
