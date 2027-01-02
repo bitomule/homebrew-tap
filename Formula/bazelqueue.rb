@@ -1,9 +1,9 @@
 class Bazelqueue < Formula
   desc "Queue Bazel invocations until machine capacity is available"
   homepage "https://github.com/bitomule/bazelqueue"
-  url "https://github.com/bitomule/bazelqueue/releases/download/v0.1.26/bazelqueue-aarch64-apple-darwin.tar.xz"
-  version "0.1.26"
-  sha256 "ba63c45da9a656baeca539f99ee32d1443400441d7d3054a31a97062ce9853d0"
+  url "https://github.com/bitomule/bazelqueue/releases/download/v0.1.27/bazelqueue-aarch64-apple-darwin.tar.xz"
+  version "0.1.27"
+  sha256 "3563e510408832babddb7b8c200df2f392ca134ac0906b787c6a10f78aac1a9b"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on arch: :arm64
